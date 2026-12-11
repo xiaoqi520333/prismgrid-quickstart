@@ -32,4 +32,16 @@
 | [Node.js：OpenAI 对话](examples/node/openai_chat.mjs) | `npm install openai`，然后 `node examples/node/openai_chat.mjs`。可用 `PRISMGRID_MODEL` 指定模型。 |
 | [cURL：三种生成协议](examples/curl/examples.sh) | `bash examples/curl/examples.sh` 只列模型。加 `openai`、`anthropic` 或 `gemini` 参数会发送一次对应协议的生成请求。 |
 
-[官网文档](https://prismgridapi.com/docs) · [连通性诊断脚本](scripts/test-connection.py) · [MIT License](LICENSE)
+## Agent 技能（Claude Code / Codex / Cursor / Cline）
+
+开源技能仓库 [prismgrid-skill](https://github.com/xiaoqi520333/prismgrid-skill)：装进 Agent 的 skills 目录后，Agent 可以用实时数据帮你选模型/分档、对比价格、验证令牌（`doctor` 真实最小请求）、生成客户端配置、排查 401/403/404/429 与「无可用渠道」。仅依赖 Python 3.8+ 标准库，含中英文 README。
+
+以 Claude Code 为例（macOS / Linux）：
+
+```sh
+git clone https://github.com/xiaoqi520333/prismgrid-skill.git ~/.claude/skills/prismgrid-skill
+```
+
+Windows PowerShell 克隆到 `$env:USERPROFILE\.claude\skills\prismgrid-skill`；Codex / Cursor / Cline 分别对应 `~/.codex/skills`、`~/.cursor/skills`、`~/.cline/skills`。
+
+[官网文档](https://prismgridapi.com/docs) · [Agent 入口](https://prismgridapi.com/agents.md) · [连通性诊断脚本](scripts/test-connection.py) · [MIT License](LICENSE)
